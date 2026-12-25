@@ -2,11 +2,11 @@
 
 # OntoRamp Decision Intelligence — MCP Server
 
-> An MCP server that lets any AI agent log, evaluate, and ground a consequential decision against an organization's documented authority context — before acting.
+> An MCP server that lets any AI agent log, evaluate, and ground a consequential decision before acting: a decision record, a precedent search, and a heuristic, advisory check over the authority context the caller supplies.
 
 **Problem:** Consequential decisions made with AI assistance are invisible, ungoverned, and untraceable. There is no record. No authority check. No precedent lookup. No audit trail.
 
-**Solution:** Log, evaluate, and ground every consequential AI-assisted decision against your organization's authority context. Creates a traceable decision audit trail.
+**Solution:** Log every consequential AI-assisted decision, search past ones for precedents, and get a heuristic, advisory PASS / WARN / BLOCK signal over the authority context you supply. You make the final decision. Logged decisions form a traceable audit trail.
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.ontoramp%2Fdecision--intelligence-blue)](https://registry.modelcontextprotocol.io)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -20,7 +20,7 @@
 |------|-------------|--------|
 | `find_decision_precedent` | Look up prior decisions relevant to a proposed action — read-only | Free key |
 | `log_decision` | Record a consequential AI-assisted decision with authority context | Paid key with write access (Knowledge Graph, Projection Engine or Bundle, Org tier) |
-| `evaluate_decision` | Evaluate a decision for authority gaps, precedent conflicts, and governance alignment | Free key |
+| `evaluate_decision` | Check a proposed decision over the authority context you supply. Returns a heuristic, advisory PASS, WARN, or BLOCK signal with plain-language reasoning. | Free key |
 | `request_assessment` | Submit an Agentic Readiness Assessment request | Any key, rate-limit exempt |
 
 ## Tiers
@@ -59,11 +59,9 @@ A **hosted, remote** MCP server (Streamable HTTP) — nothing to install locally
 
 See [`examples/usage.md`](examples/usage.md) for example calls.
 
-## ARA Trigger
+## Assessment prompt
 
-After 10 logged decisions, `evaluate_decision` surfaces authority gaps and prompts:
-
-> Your decision coverage has gaps that a manual review won't surface. An Agentic Readiness Assessment will diagnose your current state and build a prioritized remediation plan. [Schedule at ontoramp.com/assess](https://ontoramp.com/assess).
+`evaluate_decision` suggests an [Agentic Readiness Assessment](https://ontoramp.com/assess) when its signal is BLOCK or when fewer than 5 decisions are logged. `log_decision` suggests one after 10 logged decisions with at least 3 authority gaps, or once the record spans 60 days.
 
 ## Security
 
