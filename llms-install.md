@@ -36,13 +36,13 @@ Expect `{"status":"ok",...}`.
 ## Step 4 — Available tools
 
 - `find_decision_precedent` — look up prior relevant decisions (Free tier, read-only)
-- `log_decision` — record a decision with authority context (Developer tier, **write — auth required**)
-- `evaluate_decision` — check a decision for authority gaps / precedent conflicts (Developer tier)
+- `log_decision` — record a decision with authority context (paid key with write access: Knowledge Graph, Projection Engine or Bundle, Org tier)
+- `evaluate_decision` — get a heuristic, advisory PASS / WARN / BLOCK signal over the authority context you supply (free key)
 - `request_assessment` — request an Agentic Readiness Assessment (all tiers)
 
-On the **free tier** only `find_decision_precedent` (read) and `request_assessment` work; the write/evaluate tools return an upgrade message — that is expected, not an error. `log_decision` never accepts unauthenticated writes by design.
+A **free key** is read-only: `find_decision_precedent`, `evaluate_decision` and `request_assessment` work, and `log_decision` returns a message saying which plans include write access — that is expected, not an error. `log_decision` never accepts unauthenticated writes by design.
 
 ## Notes
 
 - No environment variables, dependencies, or local process.
-- Bearer API key in the `Authorization` header (or `?api_key=` query param if headers are unavailable).
+- Bearer API key in the `Authorization` header. The server does not read a key from the URL.
